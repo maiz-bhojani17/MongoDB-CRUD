@@ -1,0 +1,29 @@
+// ||||||||||||||||||||||||||||||||||||||||||
+import dns from 'node:dns';
+dns.setDefaultResultOrder('ipv4first');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+// ||||||||||||||||||||||||||||||||||||||||||
+
+
+
+import mongoose from "mongoose"
+
+const URI = process.env.MONGO_DB_URI
+
+export const connect_datebase = async () => {
+    if (!URI) {
+        console.error("Mongo DB URI is required")
+        return
+    }
+
+    try {
+        await mongoose.connect(URI, {
+            dbName: "SMIT-b18"
+        })
+        console.log("Mongoose is connected")
+    } catch (error) {
+        console.error(error)
+        console.error("Mongoose is disconnected")
+
+    }
+}
