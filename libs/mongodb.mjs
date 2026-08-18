@@ -18,7 +18,7 @@ export const connect_datebase = async () => {
 
     try {
         await mongoose.connect(URI, {
-            dbName: "SMIT-b18"
+            dbName: "MongoDB-Crud"
         })
         console.log("Mongoose is connected")
     } catch (error) {
